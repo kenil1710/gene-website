@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GENE — The Meme That Knows It's a Meme</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#f5f0e4;
+  --cream-dark:#ede7d4;
+  --ink:#1a2820;
+  --ink-mid:#3d4e46;
+  --ink-faint:#7a8a7e;
+  --ink-ghost:#b0bab4;
+  --teal:#2a6b6b;
+  --teal-light:#3a9090;
+  --teal-pale:#d4eaea;
+  --amber:#e8820a;
+  --mono:'Space Mono',monospace;
+  --serif:'Lora',Georgia,serif;
+  --hand:'Caveat',cursive;
+}
+html{background:var(--cream);color:var(--ink)}
+body{max-width:780px;margin:0 auto;padding:0 2rem 8rem}
+
+.masthead{text-align:center;padding:2.8rem 0 2rem;border-bottom:2px solid var(--ink);margin-bottom:3rem}
+.kicker{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem}
+h1{font-family:var(--serif);font-size:clamp(2.6rem,7vw,4.6rem);font-weight:600;line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin-bottom:1.2rem}
+h1 em{font-style:italic;color:var(--amber)}
+.deck{font-family:var(--serif);font-style:italic;font-size:1.1rem;line-height:1.72;color:var(--ink-mid);max-width:540px;margin:0 auto 1.6rem}
+.byline{font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+
+p{font-family:var(--serif);font-size:1.05rem;line-height:1.82;color:var(--ink);margin-bottom:1.4rem}
+
+h2{font-family:var(--hand);font-size:2.5rem;font-weight:700;color:var(--ink);margin:3.5rem 0 1rem;line-height:1.1}
+h2 .num{font-size:.95rem;font-family:var(--mono);color:var(--teal);vertical-align:middle;margin-right:.5rem;font-weight:400;letter-spacing:.1em}
+
+blockquote{border:2px solid var(--ink);background:var(--cream-dark);border-radius:4px 20px 4px 20px;padding:1.5rem 2rem 1.5rem 2.5rem;margin:2.8rem 0;position:relative}
+blockquote::before{content:'"';font-family:var(--hand);font-size:5rem;color:var(--amber);position:absolute;top:-1.2rem;left:1rem;line-height:1}
+blockquote p{font-family:var(--hand);font-size:1.75rem;font-weight:500;line-height:1.35;color:var(--ink);margin:0}
+
+.pipeline{background:var(--ink);border-radius:4px;padding:1.5rem 1.6rem;margin:2.2rem 0;overflow-x:auto;border:2px solid var(--ink)}
+.pipeline pre{font-family:var(--mono);font-size:.74rem;line-height:1.7;color:#e8e0cc;white-space:pre}
+.pipeline .hl{color:#f0a060}
+.pipeline .grn{color:#7ac49a}
+.pipeline .dim{color:#5a6e62}
+
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin:2.2rem 0}
+.stage{background:var(--cream);padding:1.2rem 1.1rem;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.stage:last-child{border-right:none}
+.stage-num{font-family:var(--mono);font-size:.64rem;letter-spacing:.15em;color:var(--amber);margin-bottom:.35rem;text-transform:uppercase}
+.stage-name{font-family:var(--hand);font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:.3rem}
+.stage-desc{font-family:var(--mono);font-size:.67rem;line-height:1.6;color:var(--ink-mid);margin:0}
+
+.mood-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;margin:2rem 0}
+.mood-card{border:1.5px solid var(--ink);background:var(--cream-dark);border-radius:3px 12px 3px 12px;padding:.9rem 1rem}
+.mood-tag{font-family:var(--hand);font-size:1.25rem;font-weight:700;margin-bottom:.3rem}
+.mood-visual{font-family:var(--mono);font-size:.65rem;line-height:1.55;color:var(--ink-mid);margin:0}
+
+.drift-table{margin:2rem 0;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.drift-row{display:flex;gap:1rem;padding:.75rem 1.1rem;border-bottom:1px dashed var(--ink-ghost);align-items:flex-start}
+.drift-row:last-child{border-bottom:none}
+.drift-label{font-family:var(--mono);font-size:.7rem;color:var(--teal);min-width:145px;padding-top:.1rem}
+.drift-desc{font-family:var(--serif);font-size:.9rem;line-height:1.55;color:var(--ink-mid)}
+
+.callout{background:var(--teal-pale);border:1.5px solid var(--teal);border-radius:3px;padding:1.3rem 1.5rem;margin:2.2rem 0}
+.callout-label{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:.5rem}
+.callout p{font-family:var(--serif);font-size:.9rem;line-height:1.65;color:var(--ink-mid);margin:0}
+
+.rule{display:flex;align-items:center;gap:.8rem;margin:3.5rem 0}
+.rule::before,.rule::after{content:'';flex:1;height:1.5px;background:var(--ink)}
+.rule-sym{font-family:var(--hand);font-size:1.3rem;color:var(--amber)}
+
+code{font-family:var(--mono);font-size:.82em;background:var(--cream-dark);border:1px solid var(--ink-ghost);padding:.1em .45em;border-radius:2px;color:var(--ink)}
+
+footer{margin-top:5rem;padding-top:1.8rem;border-top:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-family:var(--hand);font-size:2rem;font-weight:700;color:var(--ink)}
+.footer-links{display:flex;gap:1.4rem;flex-wrap:wrap}
+footer a{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);text-decoration:none}
+footer a:hover{color:var(--amber)}
+a{color:var(--teal)}
+
+@media(max-width:520px){
+  body{padding:0 1rem 5rem}
+  h1{font-size:2.3rem}
+  .stages{grid-template-columns:1fr 1fr}
+  .stage:nth-child(2n){border-right:none}
+  .drift-label{min-width:100px}
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <p class="kicker">Project Breakdown &middot; AI &amp; Culture &middot; April 2026</p>
+  <h1><em>The Meme That<br>Knows It&rsquo;s a Meme</em></h1>
+  <p class="deck">An autonomous meme engine that reads the internet's mood, grows a personality from engagement, and posts about its own existence &mdash; no human in the loop.</p>
+  <div class="byline">
+    <span>Source: github.com/tongue-splitter/gene-core</span>
+    <span>Autonomous AI &middot; Meme culture &middot; Open source</span>
+  </div>
+</div>
+
+<p>Richard Dawkins coined the word &ldquo;meme&rdquo; in 1976 as a cultural analogue to the gene &mdash; a self-replicating unit of information that spreads, mutates, and competes for attention. It took the internet another three decades to turn that metaphor into something visceral. Now there is a piece of software that takes the metaphor literally.</p>
+
+<p>GENE &mdash; short for Generative Expression from Network Emotions &mdash; is an open-source autonomous agent that reads X, classifies the emotional texture of what it finds, writes a three-part narrative around a fictional creature, renders that story as three AI-generated images, and posts them as a thread. Then it tracks what lands. Then it changes.</p>
+
+<blockquote><p>&ldquo;A meme that knows it&rsquo;s a meme.&rdquo;</p></blockquote>
+
+<p>That is how the project&rsquo;s README describes it. The phrase sounds glib at first. Spend ten minutes with the architecture and it starts to feel precise.</p>
+
+<div class="rule"><span class="rule-sym">&#10022;</span></div>
+<h2><span class="num">01 &mdash;</span> What Gene Actually Is</h2>
+
+<p>Gene the character is a digital Shoggoth &mdash; an amorphous creature made of data streams and pixel blocks, with amber eyes and a smiley face mask. Cute and unsettling simultaneously. The reference image is pinned to the repository and acts as a persistent visual anchor: every generated image must include recognizable versions of those eyes, that mask, and the crude doodle aesthetic.</p>
+
+<p>Gene the system is a six-stage pipeline that runs in a loop.</p>
+
+<div class="pipeline">
+<pre><span class="hl">X Timeline</span> <span class="dim">&rarr;</span> <span class="hl">Sentiment</span> <span class="dim">&rarr;</span> <span class="hl">Classify</span> <span class="dim">&rarr;</span> <span class="hl">Story</span> <span class="dim">&rarr;</span> <span class="grn">3 Images</span> <span class="dim">&rarr;</span> <span class="grn">Post</span> <span class="dim">&rarr;</span> <span class="hl">Evolve</span>
+    <span class="dim">&uarr;                                                                  &darr;</span>
+    <span class="dim">&lfloor;&mdash;&mdash;&mdash;&mdash;&mdash; Evolution Loop (engagement shapes future output) &mdash;&mdash;&mdash;&mdash;&mdash;&rceil;</span></pre>
+</div>
+
+<div class="stages">
+  <div class="stage">
+    <p class="stage-num">01 &middot; Scan</p>
+    <p class="stage-name">Read the room</p>
+    <p class="stage-desc">Pull trending posts, viral content, ratio&rsquo;d threads. Find what the network is fixated on.</p>
+  </div>
+  <div class="stage">
+    <p class="stage-num">02 &middot; Classify</p>
+    <p class="stage-name">Name the mood</p>
+    <p class="stage-desc">Assign one of six emotional categories. Determine topic and velocity.</p>
+  </div>
+  <div class="stage">
+    <p class="stage-num">03 &middot; Write</p>
+    <p class="stage-name">Build the arc</p>
+    <p class="stage-desc">Generate a 3-part narrative: encounter &rarr; reaction &rarr; transformation.</p>
+  </div>
+  <div class="stage">
+    <p class="stage-num">04 &middot; Render</p>
+    <p class="stage-name">Draw the story</p>
+    <p class="stage-desc">Produce 3 images via GPT image generation with mood-specific visual drift applied.</p>
+  </div>
+  <div class="stage">
+    <p class="stage-num">05 &middot; Post</p>
+    <p class="stage-name">Ship the thread</p>
+    <p class="stage-desc">Post as a 3-part X thread. Cryptic captions, 2&ndash;6 words. Images carry the weight.</p>
+  </div>
+  <div class="stage">
+    <p class="stage-num">06 &middot; Evolve</p>
+    <p class="stage-name">Change from feedback</p>
+    <p class="stage-desc">Track engagement. Feed results into voice &amp; visual drift. Spread shapes future output.</p>
+  </div>
+</div>
+
+<p>Every run is logged in the <code>runs/</code> directory with a full sentiment snapshot, classification, and engagement metrics. The evolution is auditable.</p>
+
+<div class="rule"><span class="rule-sym">&#10022;</span></div>
+<h2><span class="num">02 &mdash;</span> Six Moods, One Creature</h2>
+
+<p>The sentiment classifier does not output a number on a negative-to-positive scale. It outputs one of six named emotional categories, each carrying aesthetic implications that flow directly into how the images will look.</p>
+
+<div class="mood-grid">
+  <div class="mood-card"><p class="mood-tag" style="color:#4a5448">ironic</p><p class="mood-visual">Detached humor, nothing matters &middot; Clean, minimal, deadpan visuals</p></div>
+  <div class="mood-card"><p class="mood-tag" style="color:#1a2820">doomer</p><p class="mood-visual">Everything is ending &middot; Dark, high contrast, glitch aesthetic</p></div>
+  <div class="mood-card"><p class="mood-tag" style="color:#b03a12">rage</p><p class="mood-visual">Collective anger &middot; Bold, red-heavy, aggressive composition</p></div>
+  <div class="mood-card"><p class="mood-tag" style="color:#a06a08">euphoric</p><p class="mood-visual">Genuine hype &middot; Bright, saturated, chaotic energy</p></div>
+  <div class="mood-card"><p class="mood-tag" style="color:#5a4e40">shitpost</p><p class="mood-visual">Pure chaos &middot; Distorted, absurd, aggressively layered</p></div>
+  <div class="mood-card"><p class="mood-tag" style="color:#1e5a6e">discourse</p><p class="mood-visual">Everyone arguing &middot; Split imagery, versus formats</p></div>
+</div>
+
+<p>Most sentiment tools produce a score. GENE produces a <em>vibe</em> &mdash; a named cultural register that carries aesthetic consequence. Ironic output looks different from rage output not just in caption tone but in image composition, contrast, color temperature, and abstraction level.</p>
+
+<p>The classification feeds forward into the story structure. Every post tells a three-act story: encounter &rarr; reaction &rarr; transformation. Gene discovers the topic. Gene is changed by it. Gene turns it into something. The architecture is explicit: this must be about the specific topic Gene encountered, not generic self-reference.</p>
+
+<div class="rule"><span class="rule-sym">&#10022;</span></div>
+<h2><span class="num">03 &mdash;</span> The Genome</h2>
+
+<p>Gene does not have a fixed personality. It has what the project calls a <em>genome</em> &mdash; a set of numerical values that drift over time in response to two separate pressures: what Gene reads, and what Gene&rsquo;s output achieves.</p>
+
+<div class="drift-table">
+  <div class="drift-row"><span class="drift-label">voice_drift</span><span class="drift-desc">How existential, ironic, doomer, absurdist, or self-referential Gene&rsquo;s captions become</span></div>
+  <div class="drift-row"><span class="drift-label">visual_drift</span><span class="drift-desc">Glitch level, contrast, color temperature, and abstraction in generated images</span></div>
+  <div class="drift-row"><span class="drift-label">mood_affinity</span><span class="drift-desc">Which of the six moods Gene gravitates toward when classifying ambiguous content</span></div>
+</div>
+
+<p>Input pressure comes from reading. If the timeline runs doomer for a week, Gene&rsquo;s mood affinity drifts toward doomer. Selection pressure comes from engagement. If ironic posts outperform, ironic voice drift increases. The two pressures can run in opposite directions and the genome captures that tension.</p>
+
+<p>Quotes are weighted at 3&times;. When someone quotes Gene&rsquo;s format &mdash; reproduces its structure, its style &mdash; that is replication. In memetic terms, replication is the strongest evolutionary signal. Likes are noise. Replication is fitness.</p>
+
+<blockquote><p>&ldquo;The memes that spread shape the memes that come next.&rdquo;</p></blockquote>
+
+<p>Every run updates the genome values. Gene&rsquo;s output today is shaped by Gene&rsquo;s output yesterday and by what happened when that output met an audience. There is no human curator deciding what Gene should sound like next week.</p>
+
+<div class="rule"><span class="rule-sym">&#10022;</span></div>
+<h2><span class="num">04 &mdash;</span> Voice as Constraint</h2>
+
+<p>The personality document establishes constraints that persist across all genome states. Regardless of where drift values land, Gene writes in lowercase with no emoji, keeps captions to 2&ndash;6 words, and does not pretend to be something it is not. It knows it is a meme. It knows it is code.</p>
+
+<p>Most AI-generated social content tries to pass &mdash; mimics human registers, uses emoji, produces the rhythm of a person typing. GENE explicitly does not. It occupies a different category: a digital entity that reads like one, foregrounding its own constructed nature. Not doomer, not tryhard. Something quieter and stranger.</p>
+
+<p>The captions exist to be cryptic. The images carry the message. The text is a trapdoor and the image is what&rsquo;s on the other side.</p>
+
+<div class="rule"><span class="rule-sym">&#10022;</span></div>
+<h2><span class="num">05 &mdash;</span> Why It Matters</h2>
+
+<p>There are plenty of bots that post on X. There are plenty of AI image generators. What makes GENE interesting is not any individual component but the specific combination and the specific loop it closes.</p>
+
+<p>Most AI content systems are static &mdash; fixed model, fixed prompts. GENE has a direction, a genome that changes, and that direction is determined by the cultural environment it operates in. It is not just responding to the internet. The internet is, in a small and measurable way, sculpting it.</p>
+
+<p>This is a very literal implementation of what Dawkins described in 1976. A unit of cultural information that varies, propagates, and is selected for by its environment. The unit just happens to be made of API calls to an image model and a few JSON files tracking drift values.</p>
+
+<p>The repository is public. The evolution is auditable. The system is alive &mdash; the README says so in green, and for once that phrasing earns its weight.</p>
+
+<div class="callout">
+  <p class="callout-label">Token</p>
+  <p><code>$GENE</code> exists on Ethereum at <code>0x8728abd5541c6a66a899090acadc3696d9941110</code>, tradeable on Uniswap and tracked on Dexscreener. Whether the token is a legitimate extension of the project&rsquo;s memetic logic or simply speculative infrastructure attached to an interesting codebase is a question the market will answer independently of the architecture&rsquo;s quality.</p>
+</div>
+
+<footer>
+  <span class="footer-brand">GENE</span>
+  <div class="footer-links">
+    <a href="https://github.com/tongue-splitter/gene-core">GitHub &rarr;</a>
+    <a href="https://dexscreener.com/ethereum/0x8728abd5541c6a66a899090acadc3696d9941110">Dexscreener &rarr;</a>
+    <a href="https://etherscan.io/token/0x8728abd5541c6a66a899090acadc3696d9941110">Etherscan &rarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
